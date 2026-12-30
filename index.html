@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTD 競品價格與促銷儀表板（模擬資料示範）</title>
+  <meta name="description" content="RTD 調酒競品價格與促銷儀表板的作品集示範，品牌、通路與價格皆為模擬資料。" />
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
+</head>
+<body class="min-h-screen p-2 sm:p-4 lg:p-5">
+
+  <!-- Outer Rounded Dashboard Shell -->
+  <div class="max-w-[1680px] mx-auto bg-[color:var(--bg)] rounded-[28px] shadow-[0_20px_60px_-15px_rgba(24,24,27,0.10)] border border-white/80 flex flex-col lg:flex-row min-h-[calc(100vh-2.5rem)] overflow-x-clip">
+
+    <!-- Left Vertical Navigation Sidebar (Desktop) -->
+    <aside class="hidden lg:flex flex-col items-center justify-between w-[68px] shrink-0 bg-gradient-to-b from-[color:var(--nav-from)] to-[color:var(--nav-to)] text-white/90 py-6 rounded-l-[28px] sticky top-5 self-start h-[calc(100vh-2.5rem)]">
+      <!-- Top Brand Monogram -->
+      <div class="flex flex-col items-center gap-6">
+        <a href="#sec-top" title="回到頂部" class="w-10 h-10 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center font-bold text-xs tracking-wider transition-colors">
+          RTD
+        </a>
+
+        <!-- Navigation Icon Links -->
+        <nav class="nav-links flex flex-col items-center gap-3 mt-2" aria-label="儀表板導覽">
+          <a href="#sec-filters" title="篩選條件" class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center ">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+            </svg>
+          </a>
+          <a href="#sec-trend" title="價格與折數趨勢" class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center ">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/>
+            </svg>
+          </a>
+          <a href="#sec-ai" title="通路策略洞察" class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </a>
+          <a href="#sec-channel" title="通路 × 品牌 平均折數" class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center ">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6"/>
+            </svg>
+          </a>
+          <a href="#sec-yoy" title="去年同期比 (YoY)" class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center ">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </a>
+          <a href="#sec-structure" title="結構與口味分佈" class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center ">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </a>
+          <a href="#sec-table" title="促銷檔期明細表" class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center ">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Scroll-to-Top Indicator -->
+      <a href="#sec-top" title="回到頂部" class="nav-btn w-9 h-9 rounded-xl flex items-center justify-center ">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </a>
+    </aside>
+
+    <!-- Mobile Quick Navigation Bar -->
+    <div class="lg:hidden flex items-center justify-between gap-2 px-4 py-2.5 bg-gradient-to-r from-[color:var(--nav-from)] to-[color:var(--nav-to)] text-white rounded-t-[28px] overflow-x-auto">
+      <span class="font-bold text-xs tracking-wider px-2 py-1 rounded-lg bg-white/20 text-white shrink-0">RTD</span>
+      <div class="nav-links flex items-center gap-1.5 text-xs whitespace-nowrap">
+        <a href="#sec-filters" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">篩選</a>
+        <a href="#sec-trend" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">價格趨勢</a>
+        <a href="#sec-ai" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">AI 洞察</a>
+        <a href="#sec-channel" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">通路</a>
+        <a href="#sec-yoy" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">YoY</a>
+        <a href="#sec-structure" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">結構口味</a>
+        <a href="#sec-table" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">明細表</a>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Canvas -->
+    <div id="sec-top" class="flex-1 min-w-0 p-4 sm:p-7 lg:p-7 space-y-6">
+
+      <!-- Top Header Bar -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[color:var(--text1)]">
+            RTD 競品價格與促銷儀表板
+          </h1>
+          <span id="datasetStatusPill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[color:var(--soft)] text-[color:var(--ink)] border border-[color:var(--line)] tabular-nums">
+            尚未上傳檔案
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="themeSwitch" role="radiogroup" aria-label="主題配色"></div>
+          <label for="excelUploadInput" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[color:var(--primary)] to-[color:var(--cta-to)] hover:brightness-95 rounded-full transition-all shadow-sm hover:shadow">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span>上傳 Excel</span>
+          </label>
+          <input id="excelUploadInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+        </div>
+      </header>
+
+      <!-- Demo Notice -->
+      <p class="text-xs sm:text-sm px-4 py-2.5 rounded-2xl bg-[color:var(--mark)] text-[color:var(--mark-ink)]"><strong>作品集示範：</strong>品牌、產品、通路、價格與促銷皆為程式隨機產生的模擬資料，與任何真實公司無關。想換成自己的資料，可參考 <a href="data/demo_promotions.xlsx" download class="font-semibold underline">範例 Excel</a> 的欄位後上傳。</p>
+
+      <!-- Inline Status Banner -->
+      <div id="statusBanner" class="hidden">
+        <div id="statusBannerInner" class="text-xs sm:text-sm px-4 py-2.5 rounded-2xl border flex items-center justify-between">
+          <span id="statusBannerText"></span>
+          <button id="closeStatusBanner" type="button" class="ml-4 font-semibold underline opacity-80 hover:opacity-100">關閉</button>
+        </div>
+      </div>
+
+      <!-- Shown until a file is uploaded -->
+      <section id="emptyState" class="bento-card px-6 py-20 sm:py-28 flex flex-col items-center text-center">
+        <span class="w-16 h-16 rounded-2xl bg-[color:var(--soft)] text-[color:var(--primary)] flex items-center justify-center" aria-hidden="true">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+        </span>
+        <h2 class="mt-6 text-xl font-bold text-[color:var(--text1)]">請先上傳促銷資料 Excel</h2>
+        <p class="mt-2 text-sm leading-6 text-[color:var(--text3)]">上傳後才會顯示圖表。檔案只在你的瀏覽器裡讀取，關閉或重新整理頁面後需要重新上傳。</p>
+        <label for="excelUploadInput" class="mt-7 cursor-pointer inline-flex items-center px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[color:var(--primary)] to-[color:var(--cta-to)] hover:brightness-95 rounded-full transition-all shadow-sm hover:shadow">選擇檔案</label>
+      </section>
+
+      <!-- Multi-Dimension Filter Panel -->
+      <section id="sec-filters" class="bento-card p-5 scroll-anchor">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-sm font-bold text-[color:var(--text1)]">多維度篩選條件</h2>
+            <p class="text-xs text-[color:var(--text3)] mt-0.5">支援關鍵字搜尋與複選，各維度剩餘符合筆數即時聯動</p>
+            <p class="text-xs text-[color:var(--text3)] mt-0.5">月份認定：支數結構、口味圖和明細表依「歸屬年月」；趨勢圖、通路 × 品牌和 YoY 依實際促銷日期，跨月檔期也會算進延續到的月份</p>
+          </div>
+          <button id="resetAllFiltersBtn" type="button" class="self-start sm:self-auto text-xs font-semibold text-[color:var(--primary)] hover:text-white bg-[color:var(--soft)] hover:bg-[color:var(--primary)] px-3.5 py-1.5 rounded-full transition-colors">
+            重置全部條件
+          </button>
+        </div>
+
+        <div id="filterGrid" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+        <!-- Active Filter Pill Badges -->
+        <div id="activeBadgesContainer" class="mt-4 pt-3.5 border-t border-[color:var(--line-soft)] hidden">
+          <div class="flex flex-wrap items-center gap-2" id="activeBadgesList"></div>
+        </div>
+      </section>
+
+      <!-- Bento Row 1: Trend Chart -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <!-- Full width: Multi-Line Product Price & Discount Trend -->
+        <div id="sec-trend" class="xl:col-span-12 bento-card p-5 sm:p-7 flex flex-col scroll-anchor">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
+            <div>
+              <h2 class="text-lg font-bold text-[color:var(--text1)]">天數加權平均促銷後價格與折數趨勢</h2>
+              <p class="text-xs text-[color:var(--text3)] mt-0.5">
+                逐日展開重疊天數計算，未促銷空窗天數以建議售價（折數 1.0）補齊
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select id="trendTopNSelect" class="hidden text-xs bg-[color:var(--field)] border border-[color:var(--line)] rounded-full px-3 py-1.5 text-[color:var(--text2)] font-medium focus:outline-none focus:ring-2 focus:ring-[color:var(--line-strong)]">
+                <option value="5">顯示前 5 大品名</option>
+                <option value="8">顯示前 8 大品名</option>
+                <option value="all">顯示全部品名</option>
+              </select>
+              <div class="export-group"><button type="button" data-export="trend" data-kind="xlsx" title="下載 Excel" aria-label="下載價格與折數趨勢 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button><button type="button" data-export="trend" data-kind="png" title="下載 圖片" aria-label="下載價格與折數趨勢 圖片" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>圖片</span></button></div>
+              <div class="inline-flex rounded-full bg-[color:var(--track)] p-1">
+                <button id="trendModeProductBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full text-[color:var(--text2)] hover:text-[color:var(--primary)] transition-all">
+                  依品名比較
+                </button>
+                <button id="trendModeBrandBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full bg-[color:var(--primary)] text-white shadow-sm transition-all">
+                  依品牌比較
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="trendProductHint" class="hidden mb-3 text-xs text-[color:var(--ink)] bg-[color:var(--soft)] rounded-xl px-3 py-1.5"></div>
+          <div id="trendScroll" class="w-full overflow-x-auto">
+            <div class="relative" style="height:420px">
+              <canvas id="priceTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full width: AI Strategy Insights -->
+        <div id="sec-ai" class="xl:col-span-12 bento-card p-5 sm:p-7 flex flex-col scroll-anchor">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-lg font-bold text-[color:var(--text1)]">通路策略洞察</h2>
+              <p class="text-xs text-[color:var(--text3)] mt-0.5">彙整聚合指標生成結構化策略重點</p>
+            </div>
+            <div class="flex flex-col-reverse sm:flex-row items-end sm:items-center gap-2 shrink-0">
+              <button id="copyAiPromptBtn" type="button" title="複製後可貼到 Gemini 或 ChatGPT" class="px-4 py-1.5 text-xs font-semibold rounded-full border border-[color:var(--line-strong)] bg-[color:var(--card)] text-[color:var(--ink)] hover:bg-[color:var(--soft)] transition-colors">複製分析內容</button>
+              <button id="generateAiBtn" type="button" class="shrink-0 px-4 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-[color:var(--primary)] to-[color:var(--cta-to)] hover:brightness-95 rounded-full transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+              產生策略洞察
+            </button>
+            </div>
+          </div>
+
+          <!-- Compact API Controls -->
+          <div class="bg-[color:var(--field)] border border-[color:var(--line-soft)] rounded-2xl p-3 space-y-2 mb-3.5">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="aiProviderSelect" class="text-xs bg-white border border-[color:var(--line)] rounded-xl px-2.5 py-2 text-[color:var(--text2)] font-medium focus:outline-none focus:ring-2 focus:ring-[color:var(--line-strong)] sm:w-48 shrink-0">
+                <option value="claude">Claude (Opus 5.6)</option>
+                <option value="gemini">Gemini (3.5-flash-lite)</option>
+                <option value="openai">OpenAI (gpt-4o-mini)</option>
+              </select>
+              <div class="relative flex-1 flex items-center">
+                <input id="aiApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="貼上 Gemini API Key（AQ. 或 AIza）" class="w-full text-xs bg-white border border-[color:var(--line)] rounded-xl pl-3 pr-12 py-2 text-[color:var(--text1)] focus:outline-none focus:ring-2 focus:ring-[color:var(--line-strong)]" />
+                <button id="toggleApiKeyVisibilityBtn" type="button" class="absolute right-1.5 px-2 py-0.5 text-xs font-semibold text-[color:var(--primary)] hover:text-[color:var(--ink)] bg-[color:var(--soft)] rounded-lg transition-colors">
+                  顯示
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="apiKeyFormatBadge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full font-medium border"></span>
+                <span class="text-[color:var(--text3)]">API Key 不會儲存，關閉或重新整理頁面後需重新輸入</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-[color:var(--text2)] select-none cursor-pointer">
+                <input id="aiAutoAnalyzeCheckbox" type="checkbox" class="rounded border-[color:var(--line-strong)] text-[color:var(--primary)] focus:ring-[color:var(--primary)]" />
+                <span>篩選變更自動分析</span>
+              </label>
+            </div>
+          </div>
+
+          <p class="mb-3.5 text-xs text-[color:var(--text3)]">沒有 API Key：按「複製分析內容」，貼到任何 AI 工具，就能得到同樣架構的分析。內容包含目前篩選的數據，上傳自己的資料時請留意保密。</p>
+          <div id="aiManualCopy" class="hidden mb-3.5">
+            <label for="aiManualCopyText" class="block mb-1.5 text-xs font-semibold text-[color:var(--ink)]">瀏覽器不允許自動複製，請全選下方文字後複製</label>
+            <textarea id="aiManualCopyText" readonly rows="5" class="w-full text-xs bg-[color:var(--card)] border border-[color:var(--line)] rounded-xl p-3 text-[color:var(--text2)]"></textarea>
+          </div>
+
+          <!-- Formatted Insights Container -->
+          <p id="aiStale" class="hidden mb-3 px-3.5 py-2.5 text-xs font-semibold rounded-xl bg-[color:var(--mark)] text-[color:var(--mark-ink)]">上方篩選已變更，以下洞察是依先前的篩選產生，請重新產生。</p>
+          <div id="aiOutputArea" class="space-y-3">
+            <div class="bg-[color:var(--field)] border border-dashed border-[color:var(--line)] rounded-2xl p-4 text-xs text-[color:var(--text3)] leading-relaxed">
+              請先選擇模型並輸入 API Key（Claude 為 <code class="px-1.5 py-0.5 bg-white border border-[color:var(--line)] rounded text-[color:var(--ink)] font-mono">sk-ant-</code> 開頭；Gemini 完整相容新版 <code class="px-1.5 py-0.5 bg-white border border-[color:var(--line)] rounded text-[color:var(--ink)] font-mono">AQ.</code> 授權金鑰與舊版 <code class="px-1.5 py-0.5 bg-white border border-[color:var(--line)] rounded text-[color:var(--ink)] font-mono">AIza</code> 標準金鑰），點擊右上角「<strong>產生策略洞察</strong>」即可產出分段落、重點高亮的通路策略報告。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full width: Channel by brand average discount -->
+      <section id="sec-channel" class="bento-card px-3 py-5 sm:p-7 scroll-anchor">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg font-bold text-[color:var(--text1)]">通路 × 品牌 平均折數</h2>
+            <p class="text-xs text-[color:var(--text3)] mt-0.5">各月加權折數的平均，顏色越深代表折扣越深。通路下方是資料期間，各通路不同；未篩選年份時，兩年一起平均。點擊格子可看品項</p>
+          </div>
+          <div class="flex flex-wrap items-center sm:justify-end gap-2 shrink-0">
+            <div class="export-group"><button type="button" data-export="channel" data-kind="xlsx" title="下載 Excel" aria-label="下載通路品牌平均折數 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button><button type="button" data-export="channel" data-kind="png" title="下載 圖片" aria-label="下載通路品牌平均折數 圖片" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>圖片</span></button></div>
+            <button id="channelMoreBtn" type="button" class="hidden px-3 py-1.5 text-xs font-semibold rounded-full bg-[color:var(--soft)] text-[color:var(--ink)] hover:bg-[color:var(--line)] transition-colors"></button>
+          </div>
+        </div>
+        <div id="channelTable" class="border border-[color:var(--line-soft)] rounded-2xl overflow-hidden"></div>
+      </section>
+
+      <!-- Bento Row 2 (12-col): Left 6 YoY Table + Right 6 SKU Count Structure -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <!-- Left 6 cols: YoY Comparison Table -->
+        <div id="sec-yoy" class="xl:col-span-12 bento-card px-3 py-5 sm:p-7 flex flex-col scroll-anchor">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-[color:var(--text1)]">去年同期比（YoY）成長率對照表</h2>
+              <p id="yoySubtitle" class="text-xs text-[color:var(--text3)] mt-0.5">自動比對最新年度與去年相同月份之表現</p>
+            </div>
+            <div class="export-group"><button type="button" data-export="yoy" data-kind="xlsx" title="下載 Excel" aria-label="下載去年同期比 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button><button type="button" data-export="yoy" data-kind="png" title="下載 圖片" aria-label="下載去年同期比 圖片" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>圖片</span></button></div>
+          </div>
+          <div id="yoyControls" class="flex flex-wrap items-center gap-2 mb-3"></div>
+          <div class="flex-1 border border-[color:var(--line-soft)] rounded-2xl overflow-hidden">
+            <table class="yoy-table w-full table-fixed divide-y divide-[color:var(--line-soft)] tabular-nums">
+              <colgroup id="yoyCols"></colgroup>
+              <thead id="yoyHead" class="bg-[color:var(--field)] text-[color:var(--ink)]">
+              </thead>
+              <tbody id="yoyTableBody" class="divide-y divide-[color:var(--line-soft)] bg-white"></tbody>
+            </table>
+          </div>
+          <p id="yoyNote" class="text-xs text-[color:var(--text3)] mt-3"></p>
+        </div>
+
+        <!-- Right 6 cols: SKU Count Structure Chart -->
+        <div id="sec-structure" class="xl:col-span-12 bento-card p-5 sm:p-7 flex flex-col scroll-anchor">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-[color:var(--text1)]">促銷支數結構分析</h2>
+              <p class="text-xs text-[color:var(--text3)] mt-0.5">同一款在不同通路各算 1 支，款數不重複計算。例如 1 款在 3 個通路促銷，就是 3 支、1 款</p>
+            </div>
+            <div class="flex flex-wrap items-center sm:justify-end gap-2">
+            <div class="export-group"><button type="button" data-export="sku" data-kind="xlsx" title="下載 Excel" aria-label="下載促銷支數結構 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button><button type="button" data-export="sku" data-kind="png" title="下載 圖片" aria-label="下載促銷支數結構 圖片" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>圖片</span></button></div>
+            <button id="skuMoreBtn" type="button" class="hidden px-3 py-1.5 text-xs font-semibold rounded-full bg-[color:var(--soft)] text-[color:var(--ink)] hover:bg-[color:var(--line)] transition-colors"></button>
+            <div class="inline-flex rounded-full bg-[color:var(--track)] p-1">
+              <button id="skuModeMonthBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full bg-[color:var(--primary)] text-white shadow-sm transition-all">
+                依月份
+              </button>
+              <button id="skuModeBrandBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full text-[color:var(--text2)] hover:text-[color:var(--primary)] transition-all">
+                依品牌
+              </button>
+              <button id="skuModeBrandTotalBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full text-[color:var(--text2)] hover:text-[color:var(--primary)] transition-all">
+                品牌合計
+              </button>
+            </div>
+            </div>
+          </div>
+          <p id="skuHint" class="hidden text-xs text-[color:var(--ink)] bg-[color:var(--soft)] rounded-xl px-3 py-2 mb-3"></p>
+          <div class="w-full overflow-x-auto">
+            <div class="relative" style="height:500px">
+              <canvas id="skuCountChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Row 3 (12-col): Left 6 Overall Flavor + Right 6 Seasonal Flavor -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Left 6 cols: Overall Flavor Distribution -->
+        <div class="flavor-card xl:col-span-6 bento-card p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-[color:var(--text1)]">整體口味類別分佈</h2>
+              <p class="text-xs text-[color:var(--text3)] mt-0.5">各口味的支數、款數與支數佔比，點擊可看產品名稱</p>
+            </div>
+            <div class="flex flex-wrap items-center sm:justify-end gap-2">
+            <div class="export-group"><button type="button" data-export="flavorOverall" data-kind="xlsx" title="下載 Excel" aria-label="下載整體口味 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button><button type="button" data-export="flavorOverall" data-kind="png" title="下載 圖片" aria-label="下載整體口味 圖片" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>圖片</span></button></div>
+            <div class="inline-flex rounded-full bg-[color:var(--track)] p-1 self-start shrink-0">
+              <button data-flavor-overall-mode="overview" type="button" class="flavor-overall-btn px-2.5 py-1 text-xs font-semibold rounded-full bg-[color:var(--primary)] text-white shadow-sm transition-all">
+                總覽佔比
+              </button>
+              <button data-flavor-overall-mode="month" type="button" class="flavor-overall-btn px-2.5 py-1 text-xs font-semibold rounded-full text-[color:var(--text2)] hover:text-[color:var(--primary)] transition-all">
+                依月份
+              </button>
+              <button data-flavor-overall-mode="brand" type="button" class="flavor-overall-btn px-2.5 py-1 text-xs font-semibold rounded-full text-[color:var(--text2)] hover:text-[color:var(--primary)] transition-all">
+                依品牌
+              </button>
+            </div>
+            </div>
+          </div>
+          <div class="relative w-full h-[300px] sm:h-[330px]">
+            <canvas id="flavorOverallChart"></canvas>
+          </div>
+          <div id="flavorOverallMatrix" class="hidden overflow-auto max-h-[560px] border border-[color:var(--line-soft)] rounded-2xl"></div>
+        </div>
+
+        <!-- Right 6 cols: Seasonal Flavor Distribution -->
+        <div class="flavor-card xl:col-span-6 bento-card p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-[color:var(--text1)]">季限品口味類別分佈</h2>
+              <p class="text-xs text-[color:var(--text3)] mt-0.5">只計算季限品的支數、款數與支數佔比，點擊可看產品名稱</p>
+            </div>
+            <div class="flex flex-wrap items-center sm:justify-end gap-2">
+            <div class="export-group"><button type="button" data-export="flavorSeasonal" data-kind="xlsx" title="下載 Excel" aria-label="下載季限口味 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button><button type="button" data-export="flavorSeasonal" data-kind="png" title="下載 圖片" aria-label="下載季限口味 圖片" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>圖片</span></button></div>
+            <div class="inline-flex rounded-full bg-[color:var(--track)] p-1 self-start shrink-0">
+              <button data-flavor-seasonal-mode="overview" type="button" class="flavor-seasonal-btn px-2.5 py-1 text-xs font-semibold rounded-full bg-[color:var(--primary)] text-white shadow-sm transition-all">
+                總覽佔比
+              </button>
+              <button data-flavor-seasonal-mode="month" type="button" class="flavor-seasonal-btn px-2.5 py-1 text-xs font-semibold rounded-full text-[color:var(--text2)] hover:text-[color:var(--primary)] transition-all">
+                依月份
+              </button>
+              <button data-flavor-seasonal-mode="brand" type="button" class="flavor-seasonal-btn px-2.5 py-1 text-xs font-semibold rounded-full text-[color:var(--text2)] hover:text-[color:var(--primary)] transition-all">
+                依品牌
+              </button>
+            </div>
+            </div>
+          </div>
+          <div class="relative w-full h-[300px] sm:h-[330px]">
+            <canvas id="flavorSeasonalChart"></canvas>
+          </div>
+          <div id="flavorSeasonalMatrix" class="hidden overflow-auto max-h-[560px] border border-[color:var(--line-soft)] rounded-2xl"></div>
+        </div>
+
+        <!-- Products behind the clicked bar (hidden until a bar is clicked) -->
+        <div id="flavorPickPanel" class="hidden xl:col-span-12 bento-card p-5 sm:p-7 scroll-anchor" aria-live="polite">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div>
+              <h2 id="flavorPickTitle" class="text-lg font-bold text-[color:var(--text1)]"></h2>
+              <p id="flavorPickSummary" class="text-xs text-[color:var(--text3)] mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="export-group"><button type="button" data-export="pick" data-kind="xlsx" title="下載 Excel" aria-label="下載對應產品 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button></div>
+              <button id="flavorPickClearBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-full border border-[color:var(--line)] text-[color:var(--ink)] hover:bg-[color:var(--soft)] transition-colors">清除選取</button>
+            </div>
+          </div>
+          <div class="overflow-auto max-h-[360px] border border-[color:var(--line-soft)] rounded-2xl">
+            <table class="min-w-full divide-y divide-[color:var(--line-soft)] text-xs sm:text-sm tabular-nums">
+              <thead class="bg-[color:var(--field)] text-[color:var(--ink)] sticky top-0"><tr id="flavorPickHeader"></tr></thead>
+              <tbody id="flavorPickBody" class="divide-y divide-[color:var(--line-soft)] bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Row 4 (Full Width): Detailed Data Table -->
+      <section id="sec-table" class="bento-card p-5 sm:p-7 scroll-anchor">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-[color:var(--text1)]">促銷檔期明細表</h2>
+            <p id="tableSummaryText" class="text-xs text-[color:var(--text3)] mt-0.5 tabular-nums">顯示 0 筆資料</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs text-[color:var(--text2)]">
+            <div class="relative">
+              <input id="tableSearchInput" type="text" placeholder="搜尋品名 / 品牌 / 促銷內容..." class="bg-[color:var(--field)] border border-[color:var(--line)] rounded-full pl-3.5 pr-4 py-1.5 w-60 text-[color:var(--text1)] focus:outline-none focus:ring-2 focus:ring-[color:var(--line-strong)]" />
+            </div>
+            <div class="export-group"><button type="button" data-export="detail" data-kind="xlsx" title="下載 Excel" aria-label="下載促銷檔期明細 Excel" class="export-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Excel</span></button></div>
+            <select id="pageSizeSelect" class="bg-[color:var(--field)] border border-[color:var(--line)] rounded-full px-3 py-1.5 text-[color:var(--text2)] focus:outline-none focus:ring-2 focus:ring-[color:var(--line-strong)]">
+              <option value="20">20 筆 / 頁</option>
+              <option value="50">50 筆 / 頁</option>
+              <option value="100">100 筆 / 頁</option>
+            </select>
+            <div class="flex items-center gap-1.5">
+              <button id="prevPageBtn" type="button" class="px-3 py-1.5 rounded-full border border-[color:var(--line)] hover:bg-[color:var(--soft)] text-[color:var(--ink)] font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors">上一頁</button>
+              <span id="pageIndicator" class="tabular-nums font-semibold px-2 text-[color:var(--text2)]">1 / 1</span>
+              <button id="nextPageBtn" type="button" class="px-3 py-1.5 rounded-full border border-[color:var(--line)] hover:bg-[color:var(--soft)] text-[color:var(--ink)] font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors">下一頁</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-[color:var(--line-soft)] rounded-2xl">
+          <table class="min-w-full divide-y divide-[color:var(--line-soft)] text-xs sm:text-sm tabular-nums">
+            <thead class="bg-[color:var(--field)] text-[color:var(--ink)] select-none">
+              <tr id="detailTableHeaderRow"></tr>
+            </thead>
+            <tbody id="detailTableBody" class="divide-y divide-[color:var(--line-soft)] bg-white"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Subtle Footer -->
+      <footer class="pt-1 pb-2 flex flex-col sm:flex-row justify-between items-center text-[12px] text-[color:var(--text3)] gap-1">
+        <span>RTD 競品價格與促銷儀表板｜作品集示範，全部為模擬資料</span>
+        <span>SKU 去重計數 × 逐日展開天數加權演算法</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/vendor/chartjs-plugin-datalabels.min.js"></script>
+  <script src="js/vendor/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/dataset.js"></script>
+  <script src="js/metrics.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/exports.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/ai-insights.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

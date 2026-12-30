@@ -1,0 +1,14 @@
+{
+  "name": "rtd-promo-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RTD promotion dashboard demo with simulated data",
+  "license": "MIT",
+  "scripts": {
+    "build:css": "tailwindcss -i css/tailwind.input.css -o css/tailwind.css --minify",
+    "build:data": "python3 scripts/generate_demo_data.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
