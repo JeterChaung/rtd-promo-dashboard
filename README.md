@@ -2,7 +2,7 @@
 
 比較即飲調酒（RTD）各品牌、各通路促銷深度與支數的互動式儀表板。純前端，不需要伺服器，也不需要安裝，下載後直接開啟 `index.html` 就能使用。
 
-**[▶ 線上展示](https://jeterchaung.github.io/rtd-promo-dashboard/)**
+**[▶ 線上展示](https://jeter-chuang.github.io/rtd-promo-dashboard/)**
 
 > **所有資料皆為模擬。** 品牌、產品、通路、價格與促銷都由 [`scripts/generate_demo_data.py`](scripts/generate_demo_data.py) 隨機產生，與任何真實公司或市場無關。如有雷同，純屬巧合。
 
@@ -74,7 +74,7 @@ JavaScript（無框架）、Chart.js、SheetJS、Tailwind CSS、Python（產生�
 
 ## In English
 
-An interactive dashboard that compares promotion depth, price and SKU counts of ready-to-drink cocktails across brands and retailers. It runs entirely in the browser: try the [live demo](https://jeterchaung.github.io/rtd-promo-dashboard/) or open `index.html`. **All data is simulated**; brands, retailers and prices are fictional.
+An interactive dashboard that compares promotion depth, price and SKU counts of ready-to-drink cocktails across brands and retailers. It runs entirely in the browser: try the [live demo](https://jeter-chuang.github.io/rtd-promo-dashboard/) or open `index.html`. **All data is simulated**; brands, retailers and prices are fictional.
 
 ## 授權
 
